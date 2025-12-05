@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 2: Estilos Arquitectónicos - Blog Técnico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">Stiven Campos</h1>
+            <p class="header-subtitle">Blog Técnico - Arquitectura de Software</p>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="post1.html" class="nav-link">POST 1</a></li>
+                    <li><a href="post2.html" class="nav-link active">POST 2</a></li>
+                    <li><a href="post3.html" class="nav-link">POST 3</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- POST 2 -->
+            <article class="blog-post">
+                <div class="post-header">
+                    <h2>POST 2: Estilos Arquitectónicos más Utilizados</h2>
+                    <p class="post-date">Publicado: 5 de Diciembre de 2025</p>
+                </div>
+
+                <section class="post-section">
+                    <h3>1. Definición de Estilo Arquitectónico</h3>
+                    <p>
+                        Un estilo arquitectónico es un patrón de organización y construcción de software que define la estructura general de una aplicación. 
+                        Cada estilo proporciona un conjunto de directrices sobre cómo organizar los componentes, cómo se comunican entre sí, 
+                        y cuáles son las restricciones y principios que deben seguirse. Los estilos arquitectónicos nos permiten reutilizar soluciones 
+                        probadas y tomar decisiones de diseño consistentes.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>2. Estilo Monolítico</h3>
+                    
+                    <h4>Características</h4>
+                    <ul>
+                        <li>Todo el código está en una única aplicación</li>
+                        <li>Un único proceso en ejecución</li>
+                        <li>Una única base de datos compartida</li>
+                        <li>Comunicación interna a través de llamadas de función</li>
+                        <li>Despliegue de todo o nada</li>
+                    </ul>
+
+                    <h4>Ventajas</h4>
+                    <ul>
+                        <li><strong>Simplicidad:</strong> Fácil de desarrollar inicialmente</li>
+                        <li><strong>Rendimiento:</strong> Sin latencia de red entre componentes</li>
+                        <li><strong>Transacciones ACID:</strong> Fácil mantener consistencia transaccional</li>
+                        <li><strong>Despliegue simple:</strong> Un solo ejecutable o contenedor</li>
+                    </ul>
+
+                    <h4>Desventajas</h4>
+                    <ul>
+                        <li><strong>Escalabilidad limitada:</strong> Todo crece junto</li>
+                        <li><strong>Mantenimiento complejo:</strong> Cambios afectan todo el sistema</li>
+                        <li><strong>Bajo acoplamiento:</strong> Difícil cambiar tecnologías</li>
+                        <li><strong>Riesgo de fallos:</strong> Un error puede derribar la aplicación</li>
+                        <li><strong>Desarrollo lento:</strong> Múltiples equipos interfieren entre sí</li>
+                    </ul>
+                </section>
+
+                <section class="post-section">
+                    <h3>3. Arquitectura en Capas (N-Capas)</h3>
+                    <p>
+                        La arquitectura en capas organiza el sistema en capas horizontales, donde cada capa tiene responsabilidades específicas 
+                        y se comunica con las capas adyacentes.
+                    </p>
+                    <ul>
+                        <li><strong>Capa de Presentación:</strong> Interfaz de usuario (Web, Móvil, Desktop)</li>
+                        <li><strong>Capa de Lógica de Negocio:</strong> Reglas y procesos del negocio</li>
+                        <li><strong>Capa de Datos:</strong> Acceso a bases de datos y repositorios</li>
+                        <li><strong>Capas adicionales:</strong> Seguridad, caché, integración externa</li>
+                    </ul>
+                    <p>
+                        <strong>Ventajas:</strong> Separación clara de responsabilidades, fácil de entender, permite equipos especializados.
+                    </p>
+                    <p>
+                        <strong>Desventajas:</strong> Puede ser monolítica, latencia entre capas, difícil de escalar independientemente.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>4. Arquitectura Cliente-Servidor</h3>
+                    <p>
+                        Separa la aplicación en dos componentes principales: el cliente (que realiza solicitudes) y el servidor (que procesa y responde).
+                    </p>
+                    <ul>
+                        <li><strong>Cliente:</strong> Responsable de la presentación e interacción del usuario</li>
+                        <li><strong>Servidor:</strong> Procesa la lógica de negocio y gestiona los datos</li>
+                    </ul>
+                    <p>
+                        <strong>Ejemplo:</strong> Navegador web (cliente) comunicándose con servidor Apache (servidor).
+                    </p>
+                    <p>
+                        <strong>Ventajas:</strong> Separación clara, fácil escalabilidad del servidor, múltiples clientes.
+                    </p>
+                    <p>
+                        <strong>Desventajas:</strong> Dependencia de conexión de red, latencia, escalabilidad limitada del cliente.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>5. Arquitectura MVC (Model-View-Controller)</h3>
+                    <p>
+                        MVC es un patrón que separa la aplicación en tres componentes interconectados:
+                    </p>
+                    <ul>
+                        <li><strong>Model:</strong> Representa los datos y la lógica de negocio</li>
+                        <li><strong>View:</strong> Presenta los datos al usuario</li>
+                        <li><strong>Controller:</strong> Gestiona la entrada del usuario y coordina Model y View</li>
+                    </ul>
+                    <p>
+                        <strong>Flujo:</strong> El usuario interactúa con la View → Controller captura la acción → Model procesa → View se actualiza.
+                    </p>
+                    <p>
+                        <strong>Ejemplos:</strong> Django, Ruby on Rails, ASP.NET MVC, Spring MVC.
+                    </p>
+                    <p>
+                        <strong>Ventajas:</strong> Separación de responsabilidades, facilita pruebas, reutilización de componentes.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>6. Arquitectura de Microservicios</h3>
+                    <p>
+                        Los microservicios descomponen la aplicación en servicios pequeños, independientes, escalables y enfocados en un dominio específico. 
+                        Cada servicio:
+                    </p>
+                    <ul>
+                        <li>Tiene su propia base de datos</li>
+                        <li>Es desplegado independientemente</li>
+                        <li>Se comunica vía APIs o eventos</li>
+                        <li>Puede utilizar diferentes tecnologías</li>
+                    </ul>
+                    <p>
+                        <strong>Ejemplo:</strong> Netflix utiliza microservicios para Recomendaciones, Streaming, Pagos, Perfil de Usuario, etc.
+                    </p>
+                    <p>
+                        <strong>Ventajas:</strong> Escalabilidad independiente, tolerancia a fallos, flexibilidad tecnológica, desarrollo paralelo.
+                    </p>
+                    <p>
+                        <strong>Desventajas:</strong> Mayor complejidad operacional, consistencia de datos, debugging distribuido, latencia de red.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>7. Comparación entre los Estilos</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Monolítico</th>
+                                <th>N-Capas</th>
+                                <th>Cliente-Servidor</th>
+                                <th>MVC</th>
+                                <th>Microservicios</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Complejidad</strong></td>
+                                <td>Baja</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalabilidad</strong></td>
+                                <td>Limitada</td>
+                                <td>Media</td>
+                                <td>Media-Alta</td>
+                                <td>Media</td>
+                                <td>Excelente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenibilidad</strong></td>
+                                <td>Baja</td>
+                                <td>Media-Alta</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                                <td>Media</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rendimiento</strong></td>
+                                <td>Excelente</td>
+                                <td>Bueno</td>
+                                <td>Bueno</td>
+                                <td>Bueno</td>
+                                <td>Medio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flexibilidad Tecnológica</strong></td>
+                                <td>Baja</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Excelente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Curva de Aprendizaje</strong></td>
+                                <td>Bajo</td>
+                                <td>Medio</td>
+                                <td>Medio</td>
+                                <td>Medio</td>
+                                <td>Alto</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="post-section conclusion">
+                    <h3>Conclusión</h3>
+                    <p>
+                        La elección del estilo arquitectónico depende del contexto del proyecto:
+                    </p>
+                    <ul>
+                        <li><strong>Monolítico:</strong> Para startups o MVPs que necesitan llegar al mercado rápidamente</li>
+                        <li><strong>N-Capas:</strong> Para aplicaciones empresariales medianas con requisitos de mantenibilidad</li>
+                        <li><strong>Cliente-Servidor:</strong> Para aplicaciones distribuidas simples</li>
+                        <li><strong>MVC:</strong> Para aplicaciones web tradicionales o que requieren separación clara</li>
+                        <li><strong>Microservicios:</strong> Para sistemas grandes, complejos y que requieren independencia de equipos</li>
+                    </ul>
+                    <p>
+                        No existe un "mejor" estilo universal; la clave es elegir el que mejor se adapte a los requisitos, 
+                        el tamaño del equipo y la escala esperada del proyecto.
+                    </p>
+                </section>
+
+                <!-- Navigation -->
+                <div class="post-navigation">
+                    <a href="post1.html" class="btn-nav btn-prev">← Anterior: POST 1</a>
+                    <a href="post3.html" class="btn-nav btn-next">Siguiente: POST 3 →</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Stiven Campos. Blog Técnico - Arquitectura de Software. Todos los derechos reservados.</p>
+            <p>Desarrollado con HTML, CSS y JavaScript | Alojado en GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

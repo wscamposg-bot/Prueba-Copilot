@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 3: Patrones Arquitectónicos Modernos - Blog Técnico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">Stiven Campos</h1>
+            <p class="header-subtitle">Blog Técnico - Arquitectura de Software</p>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="post1.html" class="nav-link">POST 1</a></li>
+                    <li><a href="post2.html" class="nav-link">POST 2</a></li>
+                    <li><a href="post3.html" class="nav-link active">POST 3</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- POST 3 -->
+            <article class="blog-post">
+                <div class="post-header">
+                    <h2>POST 3: Patrones Arquitectónicos Modernos</h2>
+                    <p class="post-date">Publicado: 5 de Diciembre de 2025</p>
+                </div>
+
+                <section class="post-section">
+                    <h3>1. Definición de Patrón Arquitectónico</h3>
+                    <p>
+                        Un patrón arquitectónico es una solución reutilizable a un problema común en el diseño de arquitectura software. 
+                        Los patrones arquitectónicos operan a un nivel de abstracción superior a los patrones de diseño, 
+                        afectando la estructura general del sistema. Representan las mejores prácticas derivadas de experiencias exitosas 
+                        y permiten resolver problemas complejos de forma probada y confiable.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>2. Patrón Clean Architecture</h3>
+                    <p>
+                        Propuesto por Robert C. Martin, Clean Architecture es un patrón que enfatiza la independencia del framework, 
+                        la base de datos y la interfaz de usuario. El objetivo es crear sistemas que sean testables, mantenibles y flexibles.
+                    </p>
+
+                    <h4>Capas de Clean Architecture</h4>
+                    <ul>
+                        <li><strong>Enterprise Business Rules (Innermost):</strong> Entidades que contienen lógica crítica del negocio</li>
+                        <li><strong>Application Business Rules:</strong> Casos de uso que orquestan las entidades</li>
+                        <li><strong>Interface Adapters:</strong> Controladores, gateways, presenters que adaptan datos</li>
+                        <li><strong>Frameworks & Drivers (Outermost):</strong> Web, BD, UI, herramientas externas</li>
+                    </ul>
+
+                    <h4>Propósito</h4>
+                    <ul>
+                        <li>Independencia del Framework</li>
+                        <li>Testabilidad total</li>
+                        <li>Independencia de la UI</li>
+                        <li>Independencia de la base de datos</li>
+                        <li>Independencia de cualquier agencia externa</li>
+                    </ul>
+
+                    <h4>Regla de Dependencia</h4>
+                    <p>
+                        Las dependencias siempre deben apuntar hacia adentro (hacia el código de negocio). 
+                        Nada en una capa interna debe conocer nada de una capa externa.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>3. Arquitectura Hexagonal (Puertos y Adaptadores)</h3>
+                    <p>
+                        Propuesta por Alistair Cockburn, la Arquitectura Hexagonal coloca la lógica de negocio en el centro 
+                        y la aísla del mundo externo mediante puertos y adaptadores.
+                    </p>
+
+                    <h4>Componentes Principales</h4>
+                    <ul>
+                        <li><strong>Núcleo (Hexágono):</strong> Contiene la lógica de negocio</li>
+                        <li><strong>Puertos:</strong> Interfaces que definen cómo se comunica el núcleo con el exterior</li>
+                        <li><strong>Adaptadores:</strong> Implementaciones concretas que conectan puertos con sistemas externos</li>
+                    </ul>
+
+                    <h4>Flujo de Comunicación</h4>
+                    <p>
+                        Usuario → Adaptador Primario (Controller) → Puerto Primario → Lógica de Negocio → Puerto Secundario → Adaptador Secundario (Repository) → Base de Datos
+                    </p>
+
+                    <h4>Ventajas</h4>
+                    <ul>
+                        <li>Aislamiento total de la lógica de negocio</li>
+                        <li>Fácil de testear sin dependencias externas</li>
+                        <li>Permite cambiar adaptadores sin afectar el negocio</li>
+                        <li>Flexibilidad para cambiar tecnologías</li>
+                    </ul>
+                </section>
+
+                <section class="post-section">
+                    <h3>4. Patrón CQRS (Command Query Responsibility Segregation)</h3>
+                    <p>
+                        CQRS es un patrón que separa las operaciones de lectura (Query) de las operaciones de escritura (Command). 
+                        En lugar de usar un único modelo para ambas operaciones, se utilizan dos modelos diferentes optimizados para cada caso.
+                    </p>
+
+                    <h4>Conceptos Fundamentales</h4>
+                    <ul>
+                        <li><strong>Commands:</strong> Operaciones que modifican el estado (CREATE, UPDATE, DELETE)</li>
+                        <li><strong>Queries:</strong> Operaciones que leen datos sin modificarlos (SELECT)</li>
+                        <li><strong>Modelo de Escritura:</strong> Optimizado para mantener la consistencia de los datos</li>
+                        <li><strong>Modelo de Lectura:</strong> Optimizado para el rendimiento de consultas (puede estar denormalizado)</li>
+                    </ul>
+
+                    <h4>Flujo CQRS</h4>
+                    <p>
+                        <strong>Escritura:</strong> Command → Validación → Event Store → Actualiza Modelo de Lectura
+                    </p>
+                    <p>
+                        <strong>Lectura:</strong> Query → Modelo de Lectura Denormalizado → Respuesta Rápida
+                    </p>
+
+                    <h4>Ventajas</h4>
+                    <ul>
+                        <li>Escalabilidad independiente de lecturas y escrituras</li>
+                        <li>Mejor rendimiento en sistemas de lectura intensiva</li>
+                        <li>Modelos optimizados para cada operación</li>
+                        <li>Facilita Event Sourcing</li>
+                    </ul>
+
+                    <h4>Desventajas</h4>
+                    <ul>
+                        <li>Mayor complejidad operacional</li>
+                        <li>Consistencia eventual (no inmediata)</li>
+                        <li>Difícil de debuggear</li>
+                        <li>Requiere manejo de eventos sincronización</li>
+                    </ul>
+                </section>
+
+                <section class="post-section">
+                    <h3>5. Comparación entre los Tres Patrones</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Clean Architecture</th>
+                                <th>Arquitectura Hexagonal</th>
+                                <th>CQRS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Objetivo Principal</strong></td>
+                                <td>Independencia e independencia del framework</td>
+                                <td>Aislamiento del negocio</td>
+                                <td>Separación de operaciones de lectura/escritura</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complejidad</strong></td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalabilidad</strong></td>
+                                <td>Buena</td>
+                                <td>Excelente</td>
+                                <td>Excelente (especialmente lectura)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Testabilidad</strong></td>
+                                <td>Excelente</td>
+                                <td>Excelente</td>
+                                <td>Buena</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Curva de Aprendizaje</strong></td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mejor Para</strong></td>
+                                <td>Proyectos empresariales medianos a grandes</td>
+                                <td>Proyectos complejos con lógica de negocio crítica</td>
+                                <td>Sistemas con mucha lectura o requisitos de escalabilidad extrema</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="post-section">
+                    <h3>6. Ejemplos de Aplicación en Proyectos Modernos</h3>
+
+                    <h4>Clean Architecture en Práctica</h4>
+                    <p>
+                        Una aplicación de gestión de proyectos implementaría:
+                    </p>
+                    <ul>
+                        <li><strong>Entity:</strong> Proyecto, Tarea (lógica pura de negocio)</li>
+                        <li><strong>Use Case:</strong> CrearProyecto, ActualizarTarea</li>
+                        <li><strong>Adapter:</strong> Controlador REST, Repositorio de Base de Datos</li>
+                        <li><strong>Framework:</strong> Spring Boot, PostgreSQL</li>
+                    </ul>
+
+                    <h4>Arquitectura Hexagonal en Práctica</h4>
+                    <p>
+                        Un sistema de pagos con Arquitectura Hexagonal:
+                    </p>
+                    <ul>
+                        <li><strong>Núcleo:</strong> Lógica de validación y procesamiento de pagos</li>
+                        <li><strong>Puertos Primarios:</strong> API REST que recibe solicitudes</li>
+                        <li><strong>Puertos Secundarios:</strong> Acceso a base de datos, integración con pasarelas de pago</li>
+                        <li><strong>Adaptadores:</strong> Implementaciones reales (Stripe, PayPal, BD)</li>
+                    </ul>
+
+                    <h4>CQRS en Práctica</h4>
+                    <p>
+                        Una plataforma de e-commerce con CQRS:
+                    </p>
+                    <ul>
+                        <li><strong>Command:</strong> AgregarAlCarrito, RealizarCompra (lógica transaccional)</li>
+                        <li><strong>Query:</strong> ObtenerProductos, VerHistorialCompras (consultas optimizadas)</li>
+                        <li><strong>Modelo de Escritura:</strong> Base de datos normalizada</li>
+                        <li><strong>Modelo de Lectura:</strong> Elasticsearch con datos denormalizados para búsquedas rápidas</li>
+                    </ul>
+                </section>
+
+                <section class="post-section conclusion">
+                    <h3>Conclusión General</h3>
+                    <p>
+                        Los patrones arquitectónicos modernos representan evoluciones en la forma de estructurar sistemas complejos. 
+                        Cada patrón ofrece soluciones a problemas específicos:
+                    </p>
+                    <ul>
+                        <li><strong>Clean Architecture:</strong> Ideal cuando necesitas máxima testabilidad e independencia de frameworks</li>
+                        <li><strong>Arquitectura Hexagonal:</strong> Perfecta cuando la lógica de negocio es crítica y requiere aislamiento total</li>
+                        <li><strong>CQRS:</strong> Necesario cuando enfrentas sistemas de lectura/escritura desbalanceados o requisitos de escalabilidad extrema</li>
+                    </ul>
+                    <p>
+                        En la práctica, es común combinar estos patrones. Por ejemplo, puedes implementar Clean Architecture 
+                        como marco general y utilizar CQRS en los módulos que lo requieran. La clave es entender los problemas que cada patrón resuelve 
+                        y aplicarlos juiciosamente según el contexto de tu proyecto.
+                    </p>
+                    <p>
+                        La arquitectura no es una decisión única, sino una evolución continua que debe adaptarse a medida que el sistema crece 
+                        y los requisitos cambian. El éxito radica en encontrar el balance correcto entre simplicidad inicial y preparación para el futuro.
+                    </p>
+                </section>
+
+                <!-- Navigation -->
+                <div class="post-navigation">
+                    <a href="post2.html" class="btn-nav btn-prev">← Anterior: POST 2</a>
+                    <a href="index.html" class="btn-nav btn-next">Volver al Inicio →</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Stiven Campos. Blog Técnico - Arquitectura de Software. Todos los derechos reservados.</p>
+            <p>Desarrollado con HTML, CSS y JavaScript | Alojado en GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

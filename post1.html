@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 1: ¿Qué es la Arquitectura de Software? - Blog Técnico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">Stiven Campos</h1>
+            <p class="header-subtitle">Blog Técnico - Arquitectura de Software</p>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="post1.html" class="nav-link active">POST 1</a></li>
+                    <li><a href="post2.html" class="nav-link">POST 2</a></li>
+                    <li><a href="post3.html" class="nav-link">POST 3</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- POST 1 -->
+            <article class="blog-post">
+                <div class="post-header">
+                    <h2>POST 1: ¿Qué es la Arquitectura de Software?</h2>
+                    <p class="post-date">Publicado: 5 de Diciembre de 2025</p>
+                </div>
+
+                <section class="post-section">
+                    <h3>1. Definición de Arquitectura de Software</h3>
+                    <p>
+                        La Arquitectura de Software es la disciplina que se encarga de definir la estructura fundamental de un sistema software. 
+                        Comprende el conjunto de decisiones sobre la organización del sistema, sus componentes principales, las relaciones entre ellos, 
+                        y los principios que guían su evolución. La arquitectura actúa como el plano de construcción de cualquier aplicación, 
+                        estableciendo cómo se organizan y se comunican los diferentes módulos.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>2. Objetivo Principal de la Arquitectura en un Sistema</h3>
+                    <p>
+                        El objetivo principal de la arquitectura de software es proporcionar un marco estructurado que facilite:
+                    </p>
+                    <ul>
+                        <li><strong>Claridad:</strong> Hacer comprensible la estructura del sistema</li>
+                        <li><strong>Comunicación:</strong> Permitir que los equipos entiendan y trabajen coordinadamente</li>
+                        <li><strong>Toma de decisiones:</strong> Guiar las decisiones de diseño e implementación</li>
+                        <li><strong>Control:</strong> Garantizar que el sistema cumpla con los requisitos funcionales y no funcionales</li>
+                    </ul>
+                </section>
+
+                <section class="post-section">
+                    <h3>3. Componentes Básicos de una Arquitectura</h3>
+                    
+                    <h4>Módulos</h4>
+                    <p>
+                        Los módulos son unidades de código independientes que encapsulan funcionalidad específica. 
+                        Un módulo debe tener una responsabilidad clara y bien definida, lo que facilita su mantenimiento, 
+                        prueba y reutilización. En arquitecturas modernas, los módulos pueden ser librerías, paquetes o servicios.
+                    </p>
+                    <p><strong>Ejemplo:</strong> En un e-commerce, podríamos tener módulos para pagos, inventario, autenticación, etc.</p>
+
+                    <h4>Interfaces</h4>
+                    <p>
+                        Las interfaces definen los contratos de comunicación entre módulos. Especifican qué servicios ofrece un componente 
+                        y cómo otros componentes pueden acceder a ellos. Las interfaces promueven el desacoplamiento y la flexibilidad.
+                    </p>
+                    <p><strong>Ejemplo:</strong> Una interfaz de "Servicio de Pagos" puede tener métodos como procesarPago(), obtenerTransacciones().</p>
+
+                    <h4>Conectores</h4>
+                    <p>
+                        Los conectores son los mecanismos mediante los cuales los módulos se comunican e interactúan. 
+                        Pueden ser llamadas de función, APIs REST, colas de mensajes, bases de datos, etc. 
+                        La elección del conector afecta directamente al rendimiento y flexibilidad del sistema.
+                    </p>
+                    <p><strong>Ejemplo:</strong> HTTP REST, gRPC, Message Broker (RabbitMQ), eventos locales.</p>
+                </section>
+
+                <section class="post-section">
+                    <h3>4. Importancia dentro del Desarrollo de Software</h3>
+
+                    <h4>Escalabilidad</h4>
+                    <p>
+                        Una arquitectura bien diseñada permite que el sistema crezca sin perder rendimiento. 
+                        Facilita la adición de nuevas funcionalidades, la distribución de carga y la adaptación a nuevos requisitos. 
+                        Sistemas como Netflix, Amazon o Uber utilizan arquitecturas altamente escalables basadas en microservicios.
+                    </p>
+
+                    <h4>Mantenibilidad</h4>
+                    <p>
+                        La arquitectura reduce la complejidad mediante la separación de responsabilidades. 
+                        Esto hace que sea más fácil encontrar bugs, realizar cambios y agregar nuevas características. 
+                        Un equipo que entiende la arquitectura puede trabajar de forma más eficiente y con menos errores.
+                    </p>
+
+                    <h4>Rendimiento</h4>
+                    <p>
+                        Una arquitectura optimizada minimiza latencias, reduce el consumo de recursos y maximiza el throughput. 
+                        Decisiones arquitectónicas como caché, asincronía, balanceo de carga y particionamiento de datos 
+                        son cruciales para el rendimiento del sistema.
+                    </p>
+                </section>
+
+                <section class="post-section">
+                    <h3>5. Roles y Responsabilidades de un Arquitecto de Software</h3>
+                    <ul>
+                        <li><strong>Análisis de Requisitos:</strong> Entender los requisitos funcionales y no funcionales del sistema</li>
+                        <li><strong>Diseño Estructural:</strong> Definir la estructura general del sistema y sus componentes</li>
+                        <li><strong>Toma de Decisiones Tecnológicas:</strong> Elegir tecnologías, frameworks y patrones adecuados</li>
+                        <li><strong>Documentación:</strong> Crear diagramas, especificaciones y documentación clara de la arquitectura</li>
+                        <li><strong>Evaluación de Riesgos:</strong> Identificar y mitigar riesgos arquitectónicos</li>
+                        <li><strong>Mentoría y Comunicación:</strong> Guiar al equipo de desarrollo y comunicar decisiones arquitectónicas</li>
+                        <li><strong>Evolución del Sistema:</strong> Adaptar la arquitectura conforme el sistema crece y cambian los requisitos</li>
+                    </ul>
+                </section>
+
+                <section class="post-section">
+                    <h3>6. Ejemplos Básicos de Arquitecturas en Proyectos Reales</h3>
+                    <p><strong>Arquitectura Monolítica en Startups:</strong> Una aplicación web simple puede utilizar una arquitectura monolítica con un servidor web, base de datos única y lógica de negocio centralizada.</p>
+                    <p><strong>Arquitectura en Capas en Aplicaciones Empresariales:</strong> Grandes sistemas corporativos utilizan arquitectura de N-capas (presentación, lógica de negocio, acceso a datos) para separar responsabilidades.</p>
+                    <p><strong>Microservicios en Plataformas Grandes:</strong> Netflix utiliza microservicios para gestionar diferentes funcionalidades (recomendaciones, streaming, pagos) de forma independiente.</p>
+                    <p><strong>Arquitectura Serverless en Proyectos en Nube:</strong> Aplicaciones modernas en AWS, Google Cloud o Azure utilizan funciones serverless para ejecutar código bajo demanda sin gestionar servidores.</p>
+                </section>
+
+                <section class="post-section conclusion">
+                    <h3>Conclusión</h3>
+                    <p>
+                        La Arquitectura de Software es fundamental para el éxito de cualquier proyecto. No es simplemente un diagrama bonito, 
+                        sino un conjunto de decisiones estratégicas que impactan directamente en la escalabilidad, mantenibilidad y rendimiento del sistema. 
+                        Un arquitecto de software efectivo entiende que la arquitectura debe evolucionar con el proyecto, balanceando la simplicidad 
+                        inicial con la preparación para el crecimiento futuro.
+                    </p>
+                </section>
+
+                <!-- Navigation -->
+                <div class="post-navigation">
+                    <a href="index.html" class="btn-nav btn-prev">← Volver al Inicio</a>
+                    <a href="post2.html" class="btn-nav btn-next">Siguiente: POST 2 →</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Stiven Campos. Blog Técnico - Arquitectura de Software. Todos los derechos reservados.</p>
+            <p>Desarrollado con HTML, CSS y JavaScript | Alojado en GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
